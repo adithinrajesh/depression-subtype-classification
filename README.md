@@ -1,8 +1,7 @@
-# depression-subtype-classification
-Multi-class depression subtype classification from social media text using MentalBERT, Twitter-RoBERTa, TF-IDF + SVM, Optuna, and LIME.
-
-
 # Multi-Class Depression Type Classification from Social Media Text
+
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-Transformers-ee4c2c)
 
 A deep learning NLP project for classifying five depression subtypes from social media text, with comparison against a traditional machine learning baseline.
 
@@ -10,7 +9,7 @@ A deep learning NLP project for classifying five depression subtypes from social
 
 This project explores whether transformer-based language models can better capture the contextual and linguistic differences between depression subtypes than traditional text classification methods.
 
-The dataset contains 12,998 social media texts across five classes:
+The dataset contains 12,998 social media texts across five classes, from the [Multi-Class Depression Detection Dataset](https://doi.org/10.5281/zenodo.14233292) on Zenodo (CC BY 4.0):
 
 - Atypical depression
 - Bipolar depression
@@ -33,6 +32,8 @@ Three modelling approaches were compared:
 | MentalBERT | 83.33% | 83.18% |
 
 Transformer models substantially improved performance over the traditional baseline, particularly for depression subtypes requiring more contextual linguistic understanding.
+
+![MentalBERT confusion matrix on the test set](docs/mentalbert_confusion_matrix.png)
 
 ## Methodology
 
@@ -128,11 +129,28 @@ Any real-world deployment would require clinical validation, human oversight, pr
 
 - `depression_classification.ipynb`  
   Complete preprocessing, baseline modelling, transformer fine-tuning, hyperparameter optimisation, evaluation and interpretability workflow.
+- `requirements.txt`  
+  Python dependencies.
+- `docs/`  
+  Figures used in this README.
 
 ## Running the Notebook
 
-1. Clone the repository
+```bash
+git clone https://github.com/adithinrajesh/depression-subtype-classification.git
+cd depression-subtype-classification
+```
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/depression-subtype-classification.git
-cd depression-subtype-classification
+pip install -r requirements.txt
+```
+
+```bash
+jupyter notebook depression_classification.ipynb
+```
+
+The notebook downloads the dataset from Zenodo on first run. A GPU is strongly recommended for transformer fine-tuning and the Optuna search; the notebook also runs on Google Colab. Downloading MentalBERT requires a Hugging Face access token: replace the `YOUR_HUGGING_FACE_TOKEN_HERE` placeholder in the notebook, or log in with `huggingface-cli login`.
+
+## Citation
+
+Dataset: Nusrat, M.O. (2024). *Multi-Class Depression Detection Dataset* (v1.0). Zenodo. https://doi.org/10.5281/zenodo.14233292

@@ -1,0 +1,11 @@
+__pycache__/
+.ipynb_checkpoints/
+dataset.csv
+dataset_cleaned.csv
+results/
+models/
+.env
+.DS_Store
+*_checkpoints/
+optuna_trial_*/
+temp_size_*/
